@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>XMLHttpRequest Full Example</h2>
+
+<button onclick="loadData()">Send Request</button>
+
+<div id="result"></div>
+
+<script>
+
+function loadData(){
+
+let xhr = new XMLHttpRequest();   // new XMLHttpRequest()
+
+xhr.onreadystatechange = function(){
+
+    console.log("ReadyState:", xhr.readyState);   // readyState property
+
+    if(xhr.readyState == 4){
+
+        console.log("Status:", xhr.status);       // status property
+        console.log("Status Text:", xhr.statusText); // statusText property
+
+        if(xhr.status == 200){
+
+            document.getElementById("result").innerHTML = xhr.responseText; // responseText
+
+            console.log("All Headers:");
+            console.log(xhr.getAllResponseHeaders());  // getAllResponseHeaders()
+
+            console.log("Content-Type Header:");
+            console.log(xhr.getResponseHeader("Content-Type")); // getResponseHeader()
+
+        }
+    }
+
+};
+
+xhr.onload = function(){     // onload property
+    console.log("Request loaded successfully");
+};
+
+xhr.open("POST","server.php",true);   // open(method,url,async)
+
+xhr.setRequestHeader("Content-Type","application/x-www-form-urlencoded"); // setRequestHeader()
+
+xhr.send("fname=thangavel&course=web");  // send()
+
+}
+
+</script>
+
+</body>
+</html>
